@@ -35,7 +35,6 @@ df = pd.DataFrame(data)
 
 #Exercise 1
 df["Total"] = df["Quantity"] * df["Price"]
-
 print(f"First five rows: {df.head(5)}")
 print(f"Number of rows and columns: {df.shape}")
 print(f"Column names: {df.columns}")
@@ -97,3 +96,31 @@ print(f"Price is greater than 500: \n{result2}")
 
 count_north = df[df["Region"] == "North"]
 print(f"North orders: \n{count_north}")
+
+#Exercise 8
+
+west_sales = df[df["Region"] == "West"]
+print(f"Sales in West Region: \n{west_sales}")
+
+alice_sales = df[df["Customer"] == "Alice"]
+print(f"Sales to Alice: \n{alice_sales}")
+
+subset_sales = df[df["Product"].isin(["Laptop", "Printer"])]
+print(f"Sales of Laptops and Printers: \n{subset_sales}")
+
+#Exercise 9
+
+print(f"Original prices for Furniture: \n{df[df['Category'] == 'Furniture']}")
+df.loc[df["Category"] == "Furniture", "Price"] *= 1.10
+df["Total"] = df["Quantity"] * df["Price"]
+print(f"Updated prices for Furniture: \n{df[df['Category'] == 'Furniture']}")
+
+#Exercise 10
+
+sorted_df = df.sort_values(by="Total", ascending=True)
+print(f"Sorted dataframe: \n{sorted_df.head()}")
+
+print(f"Sort by top 5 sales: \n{sorted_df.tail(5)}")
+
+multi_sort = df.sort_values(by=["Region", "Customer"])
+print(f"Multi-level sort by Region and Customer: \n{multi_sort.head()}")
