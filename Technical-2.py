@@ -33,10 +33,19 @@ data = {
 # Create DataFrame
 df = pd.DataFrame(data)
 
-# Compute Total column
-df['Total'] = df["Quantity"] * df["Price"]
+#Exercise 1
+df["Total"] = df["Quantity"] * df["Price"]
 
-print(f"Last 3 rows of current total: \n{df['Total'].tail(3)}")
+print(f"First five rows: {df.head(5)}")
+print(f"Number of rows and columns: {df.shape}")
+print(f"Column names: {df.columns}")
+
+#Exercise 2
+df["Discount"] = (df["Price"] * 0.1).where(df["Quantity"] >= 5, 0)
+
+df["Final Total"] = df["Total"] - df["Discount"]
+
+print(df[["OrderID", "Product", "Total", "Discount", "Final Total"]])
 
 #Exercise 3
 new_row = {
@@ -54,3 +63,37 @@ df["Total"] = df["Quantity"] * df["Price"]
 
 print(f"Last 3 rows after adding new row: \n{df['Total'].tail(3)}")
 
+#Exercise 4
+
+#Show initial price of Mouse
+print(f"Initial price of Mouse\n{df[df['Product'] == 'Mouse']}")
+
+df.loc[df["Product"] == "Mouse", "Price"] = 30
+df["Total"] = df["Quantity"] * df["Price"]
+
+print(f"Updated price of Mouse\n{df[df['Product'] == 'Mouse']}")
+
+#Exercise 5
+
+print(f"Original columns: \n{df.head()}")
+df = df.drop(columns=["Discount"])
+df = df.drop(columns=["Final Total"])
+print(f"Updated columns: \n{df.head()}")
+
+#Exercise 6
+
+print(f"Original shape: {df.shape}")
+df = df.drop(df[df["OrderID"] == 1010].index, axis=0)
+df = df.drop(index=0)
+print(f"New shape: {df.shape}")
+
+#Exercise 7
+
+result1 = df[(df["Category"] == "Electronics") & (df["Quantity"] >= 3)]
+print(f"Product is Electronics and Quantity >= 3: \n{result1}")
+
+result2 = df[df["Price"] > 500]
+print(f"Price is greater than 500: \n{result2}")
+
+count_north = df[df["Region"] == "North"]
+print(f"North orders: \n{count_north}")
